@@ -47,6 +47,23 @@ you do not currently have devtools installed.
 devtools::install_github("HenrikVarmer/textRec")
 ```
 
+### Optional dependencies
+
+The topic-model pipeline relies on two packages that were **archived from
+CRAN**, so they are not installed automatically. Install them from GitHub if you
+intend to build a document-term matrix or use automatic topic selection:
+
+```r
+# document-term matrix (constructDTM / textRec)
+remotes::install_github("TommyJones/textmineR")
+# automatic topic-number selection (automate_topics = TRUE)
+remotes::install_github("nikita-moor/ldatuning")
+```
+
+textRec installs and runs its divergence, recommendation and cold-start
+functions without them; they are only required for the LDA-fitting path, and you
+get a clear error message pointing here if one is missing.
+
 ## Main functions
 
 ### `textRec()` — dataframes and hyperparameters
