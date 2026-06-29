@@ -21,15 +21,11 @@
 #' @importFrom SnowballC wordStem
 #' @export
 constructDTM <- function(df, id, doc_col, stopwords, ngram_vector) {
-  if (!requireNamespace("textmineR", quietly = TRUE)) {
-    stop(
-      "Package 'textmineR' is required for constructDTM(). It was archived ",
-      "from CRAN; install it with ",
-      "remotes::install_github('TommyJones/textmineR').",
-      call. = FALSE
-    )
-  }
-  textmineR::CreateDtm(
+  CreateDtm <- optional_fun(
+    "textmineR", "CreateDtm",
+    "It was archived from CRAN; install it with remotes::install_github('TommyJones/textmineR')."
+  )
+  CreateDtm(
     doc_vec             = df[[doc_col]],
     doc_names           = df[[id]],
     ngram_window        = ngram_vector,
