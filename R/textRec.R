@@ -102,6 +102,15 @@ textRec <- function(users,
 
   # --- choose the number of topics -------------------------------------------
   if (automate_topics) {
+    if (!requireNamespace("ldatuning", quietly = TRUE)) {
+      stop(
+        "Package 'ldatuning' is required for automate_topics = TRUE. It was ",
+        "archived from CRAN; install it with ",
+        "remotes::install_github('nikita-moor/ldatuning'), or set ",
+        "automate_topics = FALSE and pass `topics`.",
+        call. = FALSE
+      )
+    }
     message("searching for the optimal number of topics...")
     grid <- ldatuning::FindTopicsNumber(
       dtm,
