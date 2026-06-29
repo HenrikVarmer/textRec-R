@@ -1,0 +1,8 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^LICENSE\.md$
+^examplerun\.R$
+^python$
+^\.github$
+^README\.md$
+^dat$
