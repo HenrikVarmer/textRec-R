@@ -53,6 +53,16 @@ def test_full_pipeline_with_coldstart():
     assert any(r.user_id == "cold_user" for r in cold)
 
 
+def test_never_recommends_already_seen_documents():
+    ids, model = _model()
+    # user has read one doc from each cluster; neither may be recommended back,
+    # not even via the other document in their own history.
+    recs = model.recommend([("u1", 101), ("u1", 102)], enable_coldstart=False)
+    recommended = {r.recommendation for r in recs}
+    assert 101 not in recommended
+    assert 102 not in recommended
+
+
 def test_select_optimal_k_runs_and_returns_candidate():
     texts = list(DOCS.values())
     k = select_optimal_k(texts, candidate_topics=[2, 3, 4], ngram_range=(1, 1))

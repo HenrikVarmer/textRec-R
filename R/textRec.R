@@ -8,8 +8,8 @@
 #'     topic probability distribution for every document,
 #'   \item computes the Jensen-Shannon divergence between every pair of document
 #'     topic distributions, and
-#'   \item recommends, for each item in a user's history, the most similar
-#'     (lowest-divergence) document that falls below \code{jsd_max}.
+#'   \item recommends, for each item in a user's history, every other document
+#'     the user has not already seen whose divergence falls below \code{jsd_max}.
 #' }
 #' Users without any interaction history are optionally served by the
 #' k-nearest-neighbour \code{\link{ColdStart}} engine.

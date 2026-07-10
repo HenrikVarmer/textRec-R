@@ -2,8 +2,9 @@
 
 Fits a Latent Dirichlet Allocation topic model to a corpus, measures the
 Jensen-Shannon divergence between every pair of per-document topic
-distributions, and recommends, for each document in a user's history, the most
-similar document whose divergence falls below ``jsd_max``. Users without history
+distributions, and recommends, for each document in a user's history, every
+other (not-yet-seen) document whose divergence falls below ``jsd_max``. Users
+without history
 are optionally served by the k-nearest-neighbour cold-start engine.
 
 This is the Python counterpart of the R package's ``textRec()`` entry point.
@@ -136,6 +137,14 @@ class TextRec:
         D = self.divergence_matrix()
         index = {doc: i for i, doc in enumerate(self.doc_ids_)}
 
+        # every document each user has already interacted with -- these are
+        # never "novel", so they must not be recommended back to that user, not
+        # even from a different item in their history.
+        interactions = list(interactions)
+        seen: dict[Hashable, set[Hashable]] = {}
+        for user_id, doc_id in interactions:
+            seen.setdefault(user_id, set()).add(doc_id)
+
         recs: list[Recommendation] = []
         for user_id, doc_id in interactions:
             if doc_id not in index:
@@ -143,7 +152,7 @@ class TextRec:
             row = D[index[doc_id]]
             for j, div in enumerate(row):
                 cand = self.doc_ids_[j]
-                if cand == doc_id:
+                if cand == doc_id or cand in seen[user_id]:
                     continue
                 if div < self.jsd_max:
                     recs.append(
