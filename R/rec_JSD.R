@@ -32,8 +32,22 @@ rec_JSD <- function(interactions, jsd_divergence, text_id, user_id, jsd_max) {
 
   join_by <- stats::setNames("document", text_id)
 
+  # every document each user has already interacted with -- these are never
+  # "novel", so they must not be recommended back to that user (not even from a
+  # different item in their history).
+  seen_by_user <- split(
+    as.integer(interactions[[text_id]]),
+    as.character(interactions[[user_id]])
+  )
+
   recs <- dplyr::inner_join(interactions, jsd_divergence, by = join_by)
-  recs <- dplyr::filter(recs, .data$value < jsd_max & .data$document_dist != .data[[text_id]])
+  rec_int  <- as.integer(recs[["document_dist"]])
+  already_seen <- mapply(
+    function(u, d) d %in% seen_by_user[[as.character(u)]],
+    recs[[user_id]], rec_int
+  )
+  recs <- recs[recs[["value"]] < jsd_max & rec_int != recs[[text_id]] & !already_seen, ,
+               drop = FALSE]
 
   recs <- dplyr::rename(
     recs,

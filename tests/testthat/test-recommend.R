@@ -34,6 +34,18 @@ test_that("rec_JSD keeps only sub-threshold, non-self recommendations", {
   expect_true(all(is.na(r$votes)))
 })
 
+test_that("rec_JSD never recommends a document the user has already seen", {
+  inter <- data.frame(UserID = c(1, 1), TextID = c(10, 12))
+  jsd <- data.frame(
+    document      = c(10, 10, 12, 12),
+    document_dist = c(12, 13, 10, 13),
+    value         = c(0.02, 0.03, 0.02, 0.04)
+  )
+  r <- rec_JSD(inter, jsd, "TextID", "UserID", jsd_max = 0.1)
+  expect_false(any(as.integer(r$recommendation) %in% c(10, 12)))
+  expect_true(all(as.integer(r$recommendation) == 13))
+})
+
 test_that("ColdStart serves users without history via KNN voting", {
   users <- data.frame(
     UserID     = 1:6,
