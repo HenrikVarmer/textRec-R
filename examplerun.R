@@ -7,7 +7,7 @@
 #
 # Install the package first (or use devtools::load_all() during development):
 #   # install.packages("devtools")
-#   # devtools::install_github("HenrikVarmer/textRec")
+#   # devtools::install_github("HenrikVarmer/textRec-R")
 # ---------------------------------------------------------------------------
 
 library(textRec)
@@ -16,7 +16,7 @@ library(textRec)
 read_semi <- function(path) {
   df <- read.csv(path, sep = ";", stringsAsFactors = FALSE, encoding = "UTF-8",
                  check.names = TRUE)
-  names(df)[1] <- sub("^X\\.U\\.FEFF\\.", "", names(df)[1]) # strip BOM artdefact
+  names(df)[1] <- sub("^X\\.U\\.FEFF\\.", "", names(df)[1]) # strip BOM artifact
   df
 }
 
